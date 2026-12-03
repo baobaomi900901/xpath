@@ -43,6 +43,7 @@ public class FormPanel extends JPanel {
     private final List<JCheckBox> cityMultiBoxes = new ArrayList<>();
     private final JTextArea remarkArea = new JTextArea(4, 24);
     private final JCheckBox agreeCheck = new JCheckBox("同意用户协议");
+    private int reviewVersion = 1;
 
     public FormPanel() {
         setLayout(new BorderLayout(0, 12));
@@ -129,6 +130,24 @@ public class FormPanel extends JPanel {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 16, 8));
         panel.add(saveButton);
         panel.add(resetButton);
+        JButton reviewButton = new JButton("复核订单-" + reviewVersion);
+        reviewButton.setName("form-review-button");
+        reviewButton.getAccessibleContext().setAccessibleDescription("复核业务记录");
+        JLabel reviewResult = new JLabel();
+        reviewButton.addActionListener(event -> reviewResult.setText("已" + reviewButton.getText()));
+        JButton nextVersion = new JButton("切换订单版本");
+        nextVersion.addActionListener(event -> reviewButton.setText("复核订单-" + ++reviewVersion));
+        panel.add(reviewButton);
+        panel.add(nextVersion);
+        JButton removeReview = new JButton("移除复核按钮");
+        removeReview.addActionListener(event -> {
+            panel.remove(reviewButton);
+            reviewResult.setText("已移除复核按钮");
+            panel.revalidate();
+            panel.repaint();
+        });
+        panel.add(removeReview);
+        panel.add(reviewResult);
         return panel;
     }
 
