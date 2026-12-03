@@ -22,6 +22,20 @@ class AppTests(unittest.TestCase):
         self.app.notebook.select(page)
         self.root.update()
 
+    def test_review_version_changes_visible_text_and_keeps_widget_identity(self):
+        form = self.app.form
+        path = str(form.review_button)
+        old = form.review_button["text"]
+        form.next_review_version()
+        self.assertEqual(path, str(form.review_button))
+        self.assertNotEqual(old, form.review_button["text"])
+        form.review_button.invoke()
+        self.assertEqual(form.review_button["text"], self.app.menu_status.get())
+        actions = form.review_button.master
+        actions.children["remove_review"].invoke()
+        self.assertFalse(form.review_button.winfo_exists())
+        self.assertIn("disabled", actions.children["next_version"].state())
+
     def test_form_reset_restores_every_default(self):
         form = self.app.form
         form.fields["name"].set("测试用户")
