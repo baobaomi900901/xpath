@@ -20,7 +20,7 @@ def main():
         output.mkdir(parents=True, exist_ok=True)
         subprocess.run([str(compiler), "-encoding", "UTF-8", "-d", str(output),
                         *[str(source / f"{name}.java") for name in
-                          ("SamplePanelLayout", "ControlSamplesPanel", "DynamicSamplesPanel")],
+                          ("SamplePanelLayout", "ControlSamplesPanel", "DynamicSamplesPanel", "FormPanel")],
                         str(root / "tests/ControlSamplesPanelTest.java")], check=True)
         subprocess.run([str(compiler.with_name("java.exe")), "-Djava.awt.headless=true",
                         "-cp", str(output), "ControlSamplesPanelTest"], check=True)
