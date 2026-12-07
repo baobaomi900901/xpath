@@ -1,5 +1,6 @@
 import com.xpath.shootingrange.ui.ControlSamplesPanel;
 import com.xpath.shootingrange.ui.DynamicSamplesPanel;
+import com.xpath.shootingrange.ui.FormPanel;
 import javax.swing.*;
 import javax.swing.tree.DefaultMutableTreeNode;
 import java.awt.*;
@@ -93,8 +94,19 @@ public final class ControlSamplesPanelTest {
         check(group.getComponentCount() == 3 && ((DefaultMutableTreeNode) tree.getModel().getRoot()).getChildCount() == 2, "Reset sample structure");
         check(table.getValueAt(0, 0).equals(3), "Reset sorting");
     }
+    static void orderReview() {
+        FormPanel page = new FormPanel();
+        JButton review = find(page, "form-review-button", JButton.class);
+        String description = review.getAccessibleContext().getAccessibleDescription();
+        click(page, "切换订单版本");
+        check(review.getText().equals("复核订单-2"), "New visible order version");
+        check("复核业务记录".equals(description) && description.equals(review.getAccessibleContext().getAccessibleDescription()),
+                "Accessible description remains stable");
+        click(page, "移除复核按钮");
+        check(review.getParent() == null, "Old review object removed");
+    }
     public static void main(String[] args) throws Exception {
-        SwingUtilities.invokeAndWait(() -> { selection(); dynamic(); });
+        SwingUtilities.invokeAndWait(() -> { selection(); dynamic(); orderReview(); });
         System.out.println("Control sample checks passed.");
     }
 }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>元素修复靶场</title>
+<style>
+  body { margin: 32px; font: 18px system-ui; }
+  button, input { margin: 8px; padding: 12px; font: inherit; }
+  section { margin: 12px 0; }
+</style>
+<h1>订单操作</h1>
+<button id="next">切换订单版本</button>
+<button id="remove">移除复核按钮</button>
+<section aria-label="订单 1024">
+  <button class="order-action" data-order="1024">处理订单</button>
+</section>
+<section aria-label="订单 2048">
+  <button class="order-action" data-order="2048">处理订单</button>
+</section>
+<button id="versioned" class="review-button">复核订单</button>
+<input aria-label="备注">
+<p role="status" id="status">等待操作</p>
+<script>
+  const review = document.querySelector('#versioned');
+  const feedback = document.querySelector('#status');
+  function updateVersion() {
+    review.textContent = '复核订单-' + crypto.getRandomValues(new Uint32Array(1))[0];
+  }
+  document.querySelector('#next').onclick = updateVersion;
+  document.querySelector('#remove').onclick = () => {
+    review.remove();
+    feedback.textContent = '已移除复核按钮';
+  };
+  document.querySelectorAll('[data-order]').forEach(button => {
+    button.onclick = () => { feedback.textContent = '已处理 ' + button.dataset.order; };
+  });
+  review.onclick = () => { feedback.textContent = review.textContent; };
+  updateVersion();
+</script>
+</html>

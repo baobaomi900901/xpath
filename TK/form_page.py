@@ -73,7 +73,27 @@ class FormPage(ttk.Frame):
         self.save_button.grid(row=0, column=0, padx=(152, 12))
         self.reset_button = ttk.Button(actions, name="reset", text="重置", command=self.reset)
         self.reset_button.grid(row=0, column=1)
+        self.review_version = 1
+        self.review_button = ttk.Button(actions, name="review", text="复核订单-1",
+                                       command=lambda: menu_status.set(self.review_button["text"]))
+        self.review_button.grid(row=0, column=2, padx=8)
+        version_button = ttk.Button(actions, name="next_version", text="切换订单版本",
+                                    command=self.next_review_version)
+        version_button.grid(row=0, column=3)
+
+        def remove_review():
+            self.review_button.destroy()
+            menu_status.set("已移除复核按钮")
+            version_button.state(["disabled"])
+            remove_button.state(["disabled"])
+
+        remove_button = ttk.Button(actions, name="remove_review", text="移除复核按钮", command=remove_review)
+        remove_button.grid(row=0, column=4)
         ttk.Label(self, name="menu_status", textvariable=menu_status).grid(row=12, column=0, sticky="w")
+
+    def next_review_version(self):
+        self.review_version += 1
+        self.review_button.configure(text="复核订单-{}".format(self.review_version))
 
     def item(self, row, name, label):
         frame = ttk.Frame(self, name=name, padding=(0, 5))
